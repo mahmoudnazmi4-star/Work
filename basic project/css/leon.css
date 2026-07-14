@@ -1,0 +1,347 @@
+
+/* Start Varibls */
+:root {
+    --main-color: #10cab7;
+    --secondry-color:#2c4755;
+    --main-padding:100px;
+    --section-background:#f6f6f6;
+    --main-duration: 0.5s;
+    --main-color-font:#dedede;
+    --main-color-font2:#5d5d5d;;
+}
+/* End Varibls */
+/* Global Rules */
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+body {
+    font-family: "Work Sans", sans-serif;
+}
+.container {
+    margin: auto;
+    padding: 15px;
+}
+.heads{
+    margin-bottom: 70px;
+}
+.heads h1 {
+    font-size: 70px;
+    margin: -28px auto;
+    width: fit-content;
+    color: var(--main-color-font);
+    font-weight: 900;
+}
+.heads p {
+    width: fit-content;
+    margin:  auto;
+    color: var(--main-color-font2);
+}
+
+
+/* End Global Rules */
+
+/* Start Head */
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    z-index: 999;
+    left: 50%;
+    transform: translatex(-50%);
+}
+header .container .logo img {
+    width: 50px;
+}
+header .container .links {
+    position: relative;
+}
+header .container .links:hover .icon span:nth-child(2) {
+    width: 100%;
+    transition: all var(--main-duration);
+}
+header .container .links:hover ul {
+    display: block;
+}
+header .container .links .icon {
+    width: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    cursor: pointer;
+}
+header .container .links .icon span {
+    height: 2px;
+    background-color: black;
+    margin-bottom: 3px;
+}
+header .container .links .icon span:first-child {
+    width: 100%;
+}
+header .container .links .icon span:nth-child(2) {
+    width: 70%;
+}
+header .container .links .icon span:last-child {
+    width: 100%;
+}
+header .container .links ul {
+    position: absolute;
+    right: 0px;
+    min-width: 200px;
+    list-style: none;
+    padding: 0px;
+    margin: 0px;
+    z-index: 11;
+    background-color: var(--section-background);
+    display: none;
+}
+header .container .links li:not(:last-child) {
+    border-bottom: 1px solid #ddd;
+}
+header .container .links li a {
+    display: block;
+    text-decoration: none;
+    padding: 10px;
+    color: #333;
+    transition:var(--main-duration);
+    cursor: pointer;
+}
+header .container .links li a:hover {
+    padding-left: 45px;
+}
+/* End Head */
+/* Start Main */
+.main{
+    position: relative;
+    height: 100vh ;
+    background-image: url(/imgs/landing.jpg);
+    background-size: cover;
+    top: 0;
+    text-align: center;
+}
+.main .intro {
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    transform: translate(50%,-50%);
+}
+.main .intro h1 {
+    padding: 0px;
+    margin: 0px;
+    color: var(--main-color);
+    font-size: 50px;
+    font-weight: 700;
+}
+.main .intro p {
+    font-size: 18px;
+    letter-spacing: 2px;
+    line-height: 2;
+}
+/* End Main */
+/* Start Features  */
+.features {
+    padding:var(--main-padding) 0px ;
+    background-color: var(--section-background);
+}
+.features .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+}
+.features .container .feat {
+    min-width:300px;
+    max-width:320px;
+    text-align: center;
+}
+.features .container .feat i {
+    font-size: 50px;
+    color: var(--main-color);
+}
+.features .container .feat h3 {
+    font-size: 20px;
+    font-weight: 800;
+}
+.features .container .feat p {
+    color: var(--main-color-font2);
+}
+/* End Features  */
+/* Start Services */
+.services {
+    padding: var(--main-padding) 0px ;
+}
+.services .container .all{
+    display: flex;
+    gap: 40px;
+}
+.services .container .all .grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px;
+}
+.services .container .all .grid .card i {
+    font-size: 30px;
+    color: var(--main-color);
+}
+.services .container .all .grid .card h3 {
+    margin: 10px;
+    display: inline-block;
+    font-size: 20px;
+}
+.services .container .all .grid .card p {
+    padding-left: 50px;
+    color: var(--main-color-font2);
+}
+.services .container .all img {
+    width:260px ;
+    position: relative;
+}
+.services .container .all .image {
+    position: relative;
+}
+.services .container .all .image::after{
+    content: "";
+    background-color: var(--secondry-color);
+    width: 80px;
+    height: calc(100% + 100px);
+    top: -50px;
+    position: absolute;
+    right: -40px;
+    z-index: -1;
+}
+/* End Services */
+/* Start Portfolio */
+.portfolio {
+    background-color: var(--section-background);
+    padding: var(--main-padding) 0px ;
+}
+.portfolio .container {
+display: grid;
+grid-template-columns: repeat(auto-fill,minmax(290px,1fr));
+gap: 30px;
+place-items: center;
+}
+.portfolio .container .box:last-child {
+    justify-self: center;
+}
+.portfolio .container .box {
+    background-color: #fff;
+}
+.portfolio .container .box img {
+    width: 100%;
+}
+.portfolio .container .box .text{
+    margin: 20px;
+}
+.portfolio .container .box .text p{
+    color: var(--main-color-font2);
+}
+/* End Portfolio */
+/* Start About  */
+.about{
+    padding: var(--main-padding);
+}
+.about .container {
+    display: flex;
+    justify-content: space-around;
+    gap: 50px;
+}
+.about .container img{
+    width: 300px;
+}
+.about .container .text{
+    line-height: 2;
+}
+.about .container .text p{
+    padding-bottom:50px ;
+    position: relative;
+}
+.about .container .text p::after{
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 2px;
+    background-color: var(--main-color);
+    bottom: 0px;
+    left: 0px;
+}
+
+.about .container .text span{
+    display: block;
+    padding-top:50px ;
+    color: var(--main-color-font2);
+}
+/* End About  */
+/* Start  contact  */
+.contact {
+    padding: var(--main-padding) 0px;
+    background-color: var(--section-background);
+}
+.contact .container{
+    text-align: center;
+}
+.contact .container h2{
+    color: var(--secondry-color);
+    font-weight: 900;
+    font-size: 30px;
+}
+.contact .container h3{
+    color: var(--main-color);
+    font-weight: 900;
+    font-size: 28px;
+}
+.contact .container p{
+    display: inline;
+    color: var(--secondry-color);
+}
+/* End  contact  */
+/* Start  Footer  */
+footer {
+    background-color: var(--secondry-color);
+    padding: 20px;
+    text-align: center;
+    color: #fff;
+}
+footer p {
+    margin: 0px;
+}
+footer p span{
+    color: var(--main-color);
+}
+
+/* End  Footer  */
+
+
+
+
+/* Media */
+@media (min-width:768px){
+    .container {
+        width: 750px;
+    }
+}
+@media (min-width:992px){
+    .container {
+        width: 970px;
+    }
+}
+@media (max-width:992px){
+    .services .container .all .image {
+        display: none;
+    }
+    .about .container  img {
+        display: none;
+    }
+    .about .container {
+        gap: 0px;
+    }
+}
+
+@media (min-width:1200px){
+    .container {
+        width: 1170px;
+    }
+}

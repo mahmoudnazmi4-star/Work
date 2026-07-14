@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google font  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Matemasie&display=swap" rel="stylesheet">
+    <!-- font awsome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Sweet for alert -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="last.css">
+    <title>NAZMY ROLL </title>
+    <!-- Icon -->
+    <link rel="shortcut icon" type="x-icon" href="img/Background2.png">
+</head>
+<body>
+    <!-- Start Header -->
+    <header>
+        <div class="continer">
+            <div class="icon">
+                <img src="img/ice-cream_7015805.png" alt="">
+                <h1>NAZMY<sub>ROLL</sub> </h1>
+            </div>
+            <h2>Product</h2>
+            <div class="box">
+                <img src="img/ice-cream_5836862.png" alt="" id="shop">
+                <div id="circle">0</div>
+                <table id="shop1">
+                    <thead>
+                        <tr>
+                            <th><h2>Shoping</h2></th>
+                        </tr>
+                    </thead>
+                    <tbody id="content">
+                    </tbody>
+                    <tfoot class="total">
+                        <tr>
+                            <td id="foot">
+                                <p> total:<span id="totalprise"></span></p>
+                                <button id="ok" onclick="done()">BUY</button>
+                                <button id="cancel" onclick="cansel()">Cancel</button>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </header>
+    <!-- End Header -->
+    <!-- Start product -->
+    <section class="products">
+        <!-- ALL BOXS -->
+        <div class="continer">
+            <!-- CARD Of product -->
+            <div class="box">
+                <img src="img/fresh-waffle-cone-chocolate-ice-cream-fotor-bg-remover-20240825205848.png" alt="" class="img">
+                <div class="info va">
+                    <p class="pe">Ice Cream Vanilla</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <!-- END CARD -->
+            <div class="box">
+                <img src="img/cornet-ice-cream-with-strawberry-scoop-colorful-surface-fotor-bg-remover-202408252108.png" alt="" class="img">
+                <div class="info st">
+                    <p class="pe">Ice Cream Strawberry</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <div class="box">
+                <img src="img/flat-lay-cone-with-three-scoops-chocolate-ice-cream-fotor-bg-remover-2024082521019.png" alt="" class="img">
+                <div class="info ch">
+                    <p class="pe">Ice Cream Chocolate</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <div class="box">
+                <img src="img/fresh-waffle-cone-chocolate-ice-cream-fotor-bg-remover-20240825205848.png" alt="" class="img">
+                <div class="info va">
+                    <p class="pe">Ice Cream Vanilla</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <div class="box">
+                <img src="img/cornet-ice-cream-with-strawberry-scoop-colorful-surface-fotor-bg-remover-202408252108.png" alt="" class="img">
+                <div class="info st">
+                    <p class="pe">Ice Cream Strawberry</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <div class="box">
+                <img src="img/flat-lay-cone-with-three-scoops-chocolate-ice-cream-fotor-bg-remover-2024082521019.png" alt="" class="img">
+                <div class="info ch">
+                    <p class="pe">Ice Cream Chocolate</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <div class="box">
+                <img src="img/fresh-waffle-cone-chocolate-ice-cream-fotor-bg-remover-20240825205848.png" alt="" class="img">
+                <div class="info va">
+                    <p class="pe">Ice Cream Vanilla</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <div class="box">
+                <img src="img/cornet-ice-cream-with-strawberry-scoop-colorful-surface-fotor-bg-remover-202408252108.png" alt="" class="img">
+                <div class="info st">
+                    <p class="pe">Ice Cream Strawberry</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <div class="box">
+                <img src="img/flat-lay-cone-with-three-scoops-chocolate-ice-cream-fotor-bg-remover-2024082521019.png" alt="" class="img">
+                <div class="info ch">
+                    <p class="pe">Ice Cream Chocolate</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <div class="box">
+                <img src="img/fresh-waffle-cone-chocolate-ice-cream-fotor-bg-remover-20240825205848.png" alt="" class="img">
+                <div class="info va">
+                    <p class="pe">Ice Cream Vanilla</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <div class="box">
+                <img src="img/cornet-ice-cream-with-strawberry-scoop-colorful-surface-fotor-bg-remover-202408252108.png" alt="" class="img">
+                <div class="info st">
+                    <p class="pe">Ice Cream Strawberry</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+            <div class="box">
+                <img src="img/flat-lay-cone-with-three-scoops-chocolate-ice-cream-fotor-bg-remover-2024082521019.png" alt="" class="img">
+                <div class="info ch">
+                    <p class="pe">Ice Cream Chocolate</p>
+                    <span class="press1">10</span>
+                    <span>$</span>
+                </div>
+                <button id="add" class="btn">Add To Cart</button>
+            </div>
+        </div>
+    </section>
+    <!-- End product -->
+    <script src="last.js"></script>
+</body>
+</html>

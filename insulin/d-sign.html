@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- icon -->
+        <link rel="icon" href="img/logo.png">
+        <!-- Google font -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+        <!-- Font Awsome  -->
+        <link rel="stylesheet" href="css/all.min.css">
+        <!-- Css file -->
+        <link rel="stylesheet" type="text/css" href="css/d-sign.css">
+        <!-- <link rel="stylesheet" href="/css/classjs.css"> -->
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>حساب طبيب</title>
+</head>
+<body>
+    <!-- Start lodar -->
+    <div class="lodar" id="lodar">
+        <img src="img/download 1.jpg" alt="" class="back">
+        <div class="father">
+            <div class="contenir">
+                <div class="smart">انسولين</div>
+                <div class="button">
+                </div>
+            </div>
+            <div class="cart"></div>
+        </div>
+    </div>
+    <!-- End lodar -->
+    <!-- Start head -->
+    <header>
+        <div class="head">
+            <a href="/intro.html" class="name">انسولين</a>
+        </div>
+        <div class="text">
+            <h2>انشاء حساب طبيب</h2>
+            <p>صحتك مهمه نحن نحتاج لك</p>
+        </div>
+    </header>
+    <!-- End header -->
+    <!-- Start content -->
+    <div class="d-continer">
+        <div class="imgs">
+            <img src="img/physician-health-care-hospital-clinic-medicine-nurse-png-346cc3833a125957799775e8d6cfe998.png" alt="">
+            <img src="img/doctor-of-medicine-health-care-hospital-physician-health-fd88b263119691af1934d198e832309c.png" alt="">
+        </div>
+        <!-- Start get data -->
+        <form action="" class="data">
+            <div class="int name">
+                <label for="first-name">الأسم</label>
+                <div class="bt-n same full" id="bt-n" onclick="showName()" >الاسم </div>
+                <div class="allname d-flex" id="allname">
+                    <input class="small" type="text" id="first-name" placeholder="الاسم الاول" name="first-name" maxlength="10"  required autofocus>
+                    <input class="small" type="text" id="secound-name" placeholder="الاسم الثاني" name="secound-name" maxlength="10" required>
+                    <input class="small" type="text" id="last-name" placeholder="الاسم الاخير" name="last-name" maxlength="10" required>
+                </div>
+            </div>
+
+            <div class="int id">
+                <label for="id">الرقم القومي </label>
+                <input type="number" name="id" id="id" maxlength="14" placeholder="40220151488919" required>
+            </div>
+            <div class="int date">
+                <label for="date">تاريخ الميلاد</label>
+                <input type="date" name="date" id="date" required>
+            </div>
+
+            <div class="int type">
+                <p class="label">النوع</p>
+                <div class="all-option d-flex">
+                    <label for="male" class="in-line">ذكر</label>
+                    <input type="radio" name="type" id="male" value="male" checked>
+                    <label for="female"class="in-line">انثي</label>
+                    <input type="radio" name="type" id="female" value="female">
+                </div>
+            </div>
+
+            <div class="int Special">
+                <p class="label">التخصص</p>
+                <div class="all-option d-flex">
+                    <label for="glands">غدد صماء</label>
+                    <input type="radio" name="Special" id="glands" value="glands" checked>
+                    <label for="feed">تغذيه</label>
+                    <input type="radio" name="Special" id="feed" value="feed">
+                    <label for="behavior">سلوك</label>
+                    <input type="radio" name="Special" id="behavior" value="behavior">
+                </div>
+            </div>
+            
+            <div class="int phone">
+                <label for="phone">رقم الموبيل</label>
+                <input type="tel" maxlength="11" id="phone" placeholder="011345678921" required>
+            </div>
+
+            <div class="int place-num">
+                <label for="place-num">رقم العياده</label>
+                <input type="number" id="place-num" placeholder="100" required>
+            </div>
+            
+            <div class="int address">
+                <label for="address">العنوان الشخصي</label>
+                <input type="text" name="address" id="address" maxlength="50" placeholder="٣٣ش-محمد عبده -شبرا الخيمه" required>
+            </div>
+
+            <div class="int c-address">
+                <label for="c-address">عنوان العياده</label>
+                <input type="text" name="c-address" id="c-address" maxlength="50" placeholder="الشارع الجديد -عماره " required>
+            </div>
+
+            <div class="pic-id">
+                <label for="pic-id"> صورة البطاقه الشخصيه</label>
+                <button id="true-send" class="int btn file" onclick="document.getElementById('pic-id').click(none())">ارفاق</button>
+                <input type='file' id="pic-id" style="display:none" name="id-file" accept="image/png, image/gif, image/jpeg" required>
+            </div>
+                
+            <div class="pic-jop">
+                <label for="pic-jop"> صورة شهاده ممارسة المهنه </label>
+                <button id="true-send2" class="int btn file" onclick="document.getElementById('pic-jop').click(none2())">ارفاق</button>
+                <input type='file' id="pic-jop" style="display:none" name="id-file" accept="image/png, image/gif, image/jpeg" required>
+            </div>
+
+            <div class="int mail">
+                <label for="mail">البريد الألكتروني</label>
+                <input class="same full" type="email" name="mail" id="mail" placeholder="البريد الألكتروني " required  maxlength="50" >
+            </div>
+
+            <div class="int user-name">
+                <label for="user-name">اسم المستخدم</label>
+                <input class="same full" type="text" name="user-name" id="user-name"placeholder="اسم المستخدم " required minlength="5" maxlength="17">
+            </div>
+
+            <div class="int password">
+                <label for="password">كلمة المرور</label>
+                    <input class="same full" type="password" name="password" id="password" placeholder="كلمة المرور " required minlength="7" maxlength="17">
+            </div>
+            <div class="btn">
+                <input id="btn" class="sub" type="submit" value="تسجيل الدخول">
+            </div>
+        </form>
+    </div>
+        <!-- End content -->
+        <!-- Start footer -->
+        <footer>
+            <div class="foot-text">
+                <h2>انسولين</h2>
+                <p>
+                    Lorem ipsum dolor sit amet, vel accumsan liberavisse ex, ea nec elaboraret interpretaris, sed diceret concludaturque no. Verear habemus sea ut. His nibh scripta in. In sea vocibus facilisis. Sed ea cibo eripuit vituperata, pri eius debitis ne. Eos et wisi legimus, vel cu paulo doctus vidisse. Iudico dicant nostrum nec an, in eos harum vitae, te quod vero salutandi nam. In detraxit eleifend duo, alterum.
+                </p>
+            </div>
+            <div class="foot-imgs">
+                <img src="img/logo.png" alt="Logo">
+            </div>
+        </footer>
+        <!-- End footer -->
+
+        <script src="js/loding.js"></script>
+        <script src="js/d-save.js"></script>
+</body>
+</html>

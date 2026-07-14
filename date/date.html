@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Age Timer</title>
+
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        padding-top: 50px;
+        transition: 0.3s;
+    }
+
+    body.light {
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+    }
+
+    body.dark {
+        background: #121212;
+        color: #eee;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    input, button {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: none;
+        margin: 5px;
+    }
+
+    button {
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .toggle {
+        background: #444;
+        color: white;
+    }
+
+    .start {
+        background: #00c6ff;
+        color: white;
+    }
+
+    .container {
+        margin-top: 30px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .box {
+        background: rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 15px;
+        width: 100px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        backdrop-filter: blur(5px);
+    }
+
+    .number {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .label {
+        font-size: 14px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body class="light">
+
+<h1>⏳ احسب عمرك</h1>
+
+<input type="datetime-local" id="birthDate">
+<br>
+
+<button class="start" onclick="start()">ابدأ</button>
+<button class="toggle" onclick="toggleMode()">🌙/☀️</button>
+
+<div class="container">
+    <div class="box"><div class="number" id="years">0</div><div class="label">سنة</div></div>
+    <div class="box"><div class="number" id="months">0</div><div class="label">شهر</div></div>
+    <div class="box"><div class="number" id="days">0</div><div class="label">يوم</div></div>
+    <div class="box"><div class="number" id="hours">0</div><div class="label">ساعة</div></div>
+    <div class="box"><div class="number" id="minutes">0</div><div class="label">دقيقة</div></div>
+    <div class="box"><div class="number" id="seconds">0</div><div class="label">ثانية</div></div>
+</div>
+
+<!-- صوت التكات -->
+<audio id="tickSound" src="https://www.soundjay.com/clock/sounds/clock-ticking-1.mp3"></audio>
+
+<script>
+let interval;
+let ticking = false;
+
+function calculateAge(birthDate) {
+    const now = new Date();
+    const birth = new Date(birthDate);
+
+    let years = now.getFullYear() - birth.getFullYear();
+    let months = now.getMonth() - birth.getMonth();
+    let days = now.getDate() - birth.getDate();
+    let hours = now.getHours() - birth.getHours();
+    let minutes = now.getMinutes() - birth.getMinutes();
+    let seconds = now.getSeconds() - birth.getSeconds();
+
+    if (seconds < 0) {
+        seconds += 60;
+        minutes--;
+    }
+
+    if (minutes < 0) {
+        minutes += 60;
+        hours--;
+    }
+
+    if (hours < 0) {
+        hours += 24;
+        days--;
+    }
+
+    if (days < 0) {
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+        months--;
+    }
+
+    if (months < 0) {
+        months += 12;
+        years--;
+    }
+
+    return { years, months, days, hours, minutes, seconds };
+}
+
+function start() {
+    const input = document.getElementById("birthDate").value;
+
+    if (!input) {
+        alert("اختار تاريخ الأول");
+        return;
+    }
+
+    clearInterval(interval);
+
+    const sound = document.getElementById("tickSound");
+
+    interval = setInterval(() => {
+        const age = calculateAge(input);
+
+        document.getElementById("years").innerText = age.years;
+        document.getElementById("months").innerText = age.months;
+        document.getElementById("days").innerText = age.days;
+        document.getElementById("hours").innerText = age.hours;
+        document.getElementById("minutes").innerText = age.minutes;
+        document.getElementById("seconds").innerText = age.seconds;
+
+        // تشغيل الصوت
+        sound.currentTime = 0;
+        sound.play().catch(() => {});
+    }, 1000);
+}
+
+// دارك مود
+function toggleMode() {
+    const body = document.body;
+    body.classList.toggle("dark");
+    body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
